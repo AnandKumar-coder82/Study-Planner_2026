@@ -1,0 +1,262 @@
+/* ==========================================================================
+   STUDYFLOW - RESPONSIVE & PRINT STYLESHEET
+   Mobile-First Breakpoints, Touch Adaptations, Accessibility & Print Layout
+   ========================================================================== */
+
+/* --- Tablet Breakpoint (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pomodoro-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-grid-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- Mobile Breakpoint (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Sidebar off-canvas overlay */
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle-close {
+    display: block;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    backdrop-filter: blur(3px);
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+  }
+
+  /* Main wrapper reset */
+  .app-main {
+    margin-left: 0;
+  }
+
+  .menu-toggle-btn {
+    display: flex;
+  }
+
+  .main-body {
+    padding: 16px;
+  }
+
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .dashboard-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Kanban mobile layout */
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-col {
+    min-height: auto;
+  }
+
+  /* Timetable mobile layout */
+  .weekly-grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Form modal rows stack */
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Toolbar items wrap */
+  .toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .select-wrapper select {
+    width: 100%;
+  }
+
+  /* Timer digits resize */
+  .timer-digits {
+    font-size: 3rem;
+  }
+
+  .timer-circle-container {
+    width: 260px;
+    height: 260px;
+  }
+
+  .timer-circle-container svg {
+    width: 260px;
+    height: 260px;
+  }
+
+  .timer-actions-row {
+    flex-wrap: wrap;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* --- Small Mobile Breakpoint (max-width: 480px) --- */
+@media (max-width: 480px) {
+  .header-timer-capsule {
+    display: none;
+  }
+
+  .view-title {
+    font-size: 1.1rem;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tasks-table th,
+  .tasks-table td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* --- Accessibility: Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Print Stylesheet (@media print) --- */
+@media print {
+  /* Hide UI chrome, navigation, toolbars, and buttons */
+  .app-sidebar,
+  .app-header,
+  .sidebar-backdrop,
+  .toolbar-card,
+  .timetable-actions,
+  .timetable-week-nav button,
+  .app-main-footer,
+  .btn,
+  .icon-btn,
+  .modal-close-btn,
+  .toast-container,
+  #quickAddTaskBtn,
+  .table-actions {
+    display: none !important;
+  }
+
+  /* Page layout resets for paper */
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .app-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main-body {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 20px !important;
+  }
+
+  .weekly-grid-container {
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .day-column {
+    border: 1px solid #dddddd !important;
+    min-height: 250px !important;
+    background: #ffffff !important;
+  }
+
+  .day-task-chip {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .tasks-table {
+    border: 1px solid #000000 !important;
+  }
+
+  .tasks-table th, 
+  .tasks-table td {
+    border: 1px solid #cccccc !important;
+    color: #000000 !important;
+  }
+
+  /* Ensure active section prints cleanly */
+  .view-section {
+    display: block !important;
+  }
+}
